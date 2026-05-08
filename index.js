@@ -41,9 +41,7 @@ labell.textContent=slider.value;
    }
 
     for(let i=0;i<slider.value;i++){
-       password+=chars.charAt(Math.random()*chars.length)
-
-      
+      password += chars.charAt(Math.floor(Math.random() * chars.length));
     }
    text.textContent=password;
 
