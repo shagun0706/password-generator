@@ -1,64 +1,198 @@
 *{
     margin: 0;
-    padding: 0%;
+    padding: 0;
     box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
 body{
-    width: 100vw;
-    height: 100vh;
-    background-color: bisque;
+    min-height: 100vh;
     display: flex;
-     justify-content: center;
+    justify-content: center;
     align-items: center;
+    background:
+    linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+    overflow: hidden;
+}
 
+/* glowing background circles */
+
+body::before{
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: #00f5ff;
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+    filter: blur(120px);
+}
+
+body::after{
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: #ff00ea;
+    border-radius: 50%;
+    bottom: -120px;
+    right: -120px;
+    filter: blur(120px);
 }
 
 .container{
-    width: 400px;
-    height:600px;
-    background-color: aquamarine;
-    display: flex;
-     /* justify-content: center; */
-    align-items: center;
-    flex-direction: column;
-   
+    position: relative;
+    width: 420px;
+    padding: 30px;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow:
+    0 8px 32px rgba(0,0,0,0.35);
+    z-index: 2;
 }
+
+.container h1{
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 28px;
+    color: white;
+    letter-spacing: 1px;
+}
+
+/* password box */
 
 #box1{
-    border: 2px solid black;
-    background-color: white;
-    width: 380px;
-    height: 50px;
-    margin: 4px;
-
+    width: 100%;
+    min-height: 75px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    font-size: 1.5rem;
+    color: #00f5ff;
+    font-weight: 600;
+    word-break: break-all;
+    margin-bottom: 25px;
+    box-shadow:
+    inset 0 0 10px rgba(255,255,255,0.08);
 }
 
-/* #select{
-    width: 90%;
-} */
- .middle{
-    width: 90%;
-    height: 300px;
-    margin-top:5px ;
-    background-color: white;
- }
- .middle p{
-    padding:3px;
-    margin: 7px;
+/* slider section */
 
+.length-box{
+    margin-bottom: 25px;
+}
 
- }
- #foot{
-    width: 90%;
-    height: 80px;
-    padding: 3px;
-    margin: 5px;
+.length-box p{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
 
- }
- #btn{
-    width: 90%;
-    height: 40px;
-    font-size: medium;
-    
- }
+#label{
+    color: #00f5ff;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+#select{
+    width: 100%;
+    accent-color: #00f5ff;
+    cursor: pointer;
+}
+
+/* options */
+
+.middle{
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.middle p{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    padding: 14px 10px;
+    font-size: 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: 0.3s;
+}
+
+.middle p:hover{
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    transform: translateX(5px);
+}
+
+.middle p:last-child{
+    border-bottom: none;
+}
+
+.middle input[type="checkbox"]{
+    width: 20px;
+    height: 20px;
+    accent-color: #00f5ff;
+    cursor: pointer;
+}
+
+/* button */
+
+#foot{
+    width: 100%;
+}
+
+#btn{
+    width: 100%;
+    height: 55px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg,#00f5ff,#0077ff);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.35s;
+    box-shadow:
+    0 5px 20px rgba(0,245,255,0.35);
+}
+
+#btn:hover{
+    transform: translateY(-4px) scale(1.02);
+    box-shadow:
+    0 10px 25px rgba(0,245,255,0.5);
+}
+
+#btn:active{
+    transform: scale(0.98);
+}
+
+/* responsive */
+
+@media(max-width:500px){
+
+    .container{
+        width: 92%;
+        padding: 22px;
+    }
+
+    .container h1{
+        font-size: 1.8rem;
+    }
+
+    #box1{
+        font-size: 1.1rem;
+    }
+}
